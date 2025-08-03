@@ -1,0 +1,44 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+}
+
+.ipl-container {
+  max-width: 800px;
+  margin: 50px auto;
+  background-color: white;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.ipl-container h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.ipl-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ipl-table th,
+.ipl-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+}
+
+.ipl-table th {
+  background-color: #4caf50;
+  color: white;
+}
+
+.ipl-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.ipl-table tr:hover {
+  background-color: #f1f1f1;
+}

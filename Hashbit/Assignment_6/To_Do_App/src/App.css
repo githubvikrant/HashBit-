@@ -1,0 +1,83 @@
+/* Center the container on the page */
+body {
+ 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+/* Container styles */
+.todo-container {
+  margin-top: 100px;
+  width: 800px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  padding: 30px 25px;
+  text-align: center;
+}
+
+/* Heading */
+.todo-container h2 {
+  color: #333333;
+  margin-bottom: 20px;
+}
+
+/* Input and button styles */
+.todo-input {
+  width: 65%;
+  padding: 10px;
+  margin-right: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.todo-button {
+  padding: 10px 15px;
+  border: none;
+  background-color: #4caf50;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.todo-button:hover {
+  background-color: #45a049;
+}
+
+/* Task list styles */
+.todo-list {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 25px;
+  text-align: left;
+}
+
+.todo-list li {
+  padding: 12px 15px;
+  background-color: #f2f2f2;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+.todo-list li button {
+  padding: 6px 10px;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.todo-list li button:hover {
+  background-color: #d32f2f;
+}

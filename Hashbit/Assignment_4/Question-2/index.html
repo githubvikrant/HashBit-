@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AlphaBeta Assignment - Div Creation</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9fafb;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .label {
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    #container {
+      border: 2px dashed #9ca3af;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #e5e7eb;
+      display: flex;
+      flex-direction:row;
+       flex-wrap: wrap;  
+      gap: 15px; 
+    }
+
+    .custom-div {
+      background-color: #dbeafe;
+      border: 1px solid #60a5fa;
+      border-radius: 8px;
+      display: flex;
+       flex-shrink: 0;   
+      align-items: center;
+      justify-content: center;
+      color: #1e3a8a;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+
+    .custom-div:hover {
+      background-color: #bfdbfe;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="label">Container Area (id="container")</div>
+  <div id="container"></div>
+
+  <script>
+    // Creates a styled div and appends it inside #container
+    function createDiv(width, height, text) {
+      const div = document.createElement('div');
+      div.className = 'custom-div';
+      div.style.width = width + 'px';
+      div.style.height = height + 'px';
+      div.innerHTML = `${text}<br>(${width}px × ${height}px)`;
+
+
+      document.getElementById('container').appendChild(div);
+    }
+
+    // Do not change this line
+    createDiv(100,100,"div_1");
+    createDiv(100,100,"div_2");
+    createDiv(100,100,"div_3");
+    createDiv(100,100,"div_4");
+    
+  </script>
+</body>
+</html>

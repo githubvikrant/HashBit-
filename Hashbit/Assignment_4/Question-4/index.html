@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlphaBeta Assignment - Dynamic - CSS</title>
+
+  <style>
+    .text-here {
+    font-size: 55px;
+    font-family: sans-serif;
+    color: black;
+    text-decoration: none;
+    font-style: normal;
+    font-weight: normal;
+    line-height: normal;
+    text-align: left;
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+ #css-wrapper{
+    background:#f8f1f1;padding:15px;border-radius:6px;overflow:auto;
+ }
+ #css-props{
+    font-family:monospace;font-size:14px;color:#2c1919;
+ }
+  </style>
+
+  
+</head>
+<body>
+  <!-- Task Statement
+
+Create a div with class='text-here' id='text-container' containing the text "This is some example text" inside it.
+
+Create a textbox with id="colorbox" to change the color of the above text according to the value entered in the textbox on a button click.
+The text input should have a button with id="colorchange" that changes the text color according to the input color.
+
+
+Create a range input type with id="fontsize" for changing the size of the text. The default should be 55. The sizes should vary from 10 to 100.
+When the user uses the slider and its value changes then the font size of the text inside the div with id='text container' should change according to the input value of the slider.
+
+Create 3 buttons with ids "underline", "italic", and "bold" to change the text to bold, italics, underline, and vice versa.  The buttons should have a class="stylebt"
+
+Make a dropdown list with id="list" containing the primary 5 font families, that is, Serif, Sans-Serif, Monospace, Cursive, and Fantasy and upon selection, the font of the above text should change accordingly.
+
+The font families' options should have the value of "serif", "sans-serif", "monospace", "cursive", and "fantasy" respectively.
+
+Create another button, with id="getstyle", that gives the above set CSS properties of the text in a way that can be straightaway copied to make any other text appear like the one in the div text container.
+
+Display the CSS properties inside a paragraph with id="css-props" in the format
+{Property name}: {Property value}, leaving a space between every two properties. For example, you have to print the color name, not the RGB value, which will be color: colourName;.
+text-decoration: underline;, font-style: italic;, and font-weight: bold; CSS should be added on clicking theUnderline, Italic, and Bold buttons respectively. -->
+
+
+
+<!-- html code goes here -->
+<div class='text-here' id='text-container'>This is some example text</div>
+
+
+<label for="colorbox">Enter color:</label>
+<input type="text" id="colorbox" placeholder="e.g. red or #ff0000" title="Enter a color name or hex code">
+
+<button type="button" id="colorchange">Change Colour</button>
+
+<br><br>
+
+<label for="fontsize">Font size:</label>
+<input type="range" id="fontsize" min="10" max="100" value="55" title="Adjust font size">
+<br><br>
+
+
+<button type="button" id="italic" class="stylebt">Italics</button>
+<button type="button"  id="underline" class="stylebt">Underline</button>
+<button type="button"  id="bold" class="stylebt">Bold</button>
+
+<br><br>
+
+<label for="list">Choose font family:</label>
+<select id="list">
+        <option value="serif">Serif</option>
+        <option value="sans-serif">Sans-Serif</option>
+        <option value="monospace">Monospace</option>
+        <option value="cursive">Cursive</option>
+        <option value="fantasy">Fantasy</option>
+    </select>
+
+
+<br><br>
+
+<button type="button" id="getstyle">Get CSS</button>
+
+<br><br>
+<pre id="css-wrapper">
+<code id="css-props" ></code>
+</pre>
+
+
+  <script>
+    // javascript code goes here
+   
+  const text = document.getElementById("text-container");
+
+  // Change color on button click
+  document.getElementById("colorchange").addEventListener("click", () => {
+    const color = document.getElementById("colorbox").value.trim();
+    text.style.color = color;
+  });
+
+  // Change font size with range slider
+  document.getElementById("fontsize").addEventListener("input", (e) => {
+    text.style.fontSize = e.target.value + "px";
+  });
+
+  // Toggle italic
+  document.getElementById("italic").addEventListener("click", () => {
+    text.style.fontStyle = (text.style.fontStyle === "italic") ? "normal" : "italic";
+  });
+
+  // Toggle underline
+  document.getElementById("underline").addEventListener("click", () => {
+    text.style.textDecoration = (text.style.textDecoration === "underline") ? "none" : "underline";
+  });
+
+  // Toggle bold
+  document.getElementById("bold").addEventListener("click", () => {
+    text.style.fontWeight = (text.style.fontWeight === "bold") ? "normal" : "bold";
+  });
+
+  // Change font family from dropdown
+  document.getElementById("list").addEventListener("change", (e) => {
+    text.style.fontFamily = e.target.value;
+  });
+
+  // Get computed CSS and display it in readable format
+ document.getElementById("getstyle").addEventListener("click", () => {
+  const computedStyle = window.getComputedStyle(text);
+
+  const props = [
+    "font-size",
+    "font-family",
+    "color",
+    "text-decoration",
+    "font-style",
+    "font-weight",
+    "line-height",
+    "text-align",
+    "letter-spacing",
+    "word-spacing"
+  ];
+
+  let cssOutput = props.map(prop => {
+    let val = computedStyle.getPropertyValue(prop);
+    if (prop === "color") {
+      const manual = text.style.color;
+      if (manual) val = manual;
+    }
+    return `${prop}: ${val.trim()};`;
+  }).join("\n");
+
+  document.getElementById("css-props").textContent = cssOutput;
+});
+
+
+
+
+  </script>
+</body>
+</html>
